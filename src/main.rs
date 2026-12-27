@@ -15,5 +15,5 @@ fn main() -> iced::Result {
         iced::application("Hyperswitch" , App::update, App::view)
             .theme(|_state| rose_pine_theme())
             .subscription(App::subscribe)
-            .run()
+            .run_with(|| (App::default(), iced::widget::text_input::focus(iced::widget::text_input::Id::new(SEARCH_ID))))
 }

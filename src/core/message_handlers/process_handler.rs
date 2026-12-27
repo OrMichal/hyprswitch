@@ -16,7 +16,7 @@ pub fn focus_process(pid: PID) -> Result<(), AppError> {
         let lua = format!("hl.dsp.focus({{ window = \"{selector}\" }})");
         let attempts: [&[&str]; 2] = [&[lua.as_str()], &["focuswindow", selector.as_str()]];
 
-        let mut reply = String::new();
+        let mut reply;
         for args in attempts {
                 let output = process::Command::new("hyprctl")
                         .arg("dispatch")

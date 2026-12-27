@@ -21,6 +21,7 @@ use crate::widgets::ProcessList;
 
 const ROW_HEIGHT: f32 = 40.0;
 const CHROME_HEIGHT: f32 = 165.0;
+pub const SEARCH_ID: &str = "search";
 
 pub struct App {
         search_query: String,
@@ -74,6 +75,7 @@ impl App {
                 let search = text_input("Search processes…", &self.search_query)
                         .on_input(Message::FilterChanged)
                         .padding([14, 18])
+                        .id(text_input::Id::new(SEARCH_ID))
                         .size(18)
                         .style(|_: &Theme, _| text_input::Style {
                                 background: iced::Background::Color(RosePine::overlay()),
